@@ -8,7 +8,7 @@ Built on the tool inventory from the [Biomni](https://github.com/snap-stanford/B
 
 ## Tools
 
-13 MCP tools covering 18 bioinformatics CLI binaries across 4 execution tiers:
+14 MCP tools — 13 covering 18 bioinformatics CLI binaries, plus a pure-Python CD-spectroscopy analysis — across 4 execution tiers:
 
 | Tool | What it does | Tier |
 |------|-------------|------|
@@ -18,6 +18,7 @@ Built on the tool inventory from the [Biomni](https://github.com/snap-stanford/B
 | `analyze_protein_phylogeny` | Neighbor-joining phylogenetic trees | 1 - In-App |
 | `blast_sequence` | NCBI BLAST sequence search (remote API) | 1 - In-App |
 | `test_pylabrobot_script` | Lab robot simulation via PyLabRobot | 1 - In-App |
+| `analyze_circular_dichroism_spectra` | CD spectroscopy → secondary structure + thermal Tm (pure-Python) | 1 - In-App |
 | `run_alignment_pipeline` | BWA / Samtools / BCFtools / Bedtools via Glow | 2 - Spark |
 | `run_chipseq_analysis` | MACS2 peak calling + HOMER motif finding | 3 - Cluster |
 | `run_somatic_mutation_pipeline` | GATK Mutect2 + SnpEff annotation | 3 - Cluster |
@@ -78,8 +79,11 @@ The app will be available at `https://mcp-biomni-tools-<workspace-id>.azuredatab
 | "Search for proteins similar to: MVLSPADKTNVKAAWGKVGAHAGEYGAEALERMFLSFPTTKTYFPHFDLSH" | BLAST |
 | "What is the MFE of GGGAAACCCUUUAAAGGGCCC at 42 degrees?" | ViennaRNA |
 | "Run a blastn search against nt for: ATGCGATCGATCGATCGATCG" | BLAST |
+| "Analyze the CD spectrum for Znf706 — secondary structure and melting temperature" | CD spectroscopy (bundled example) |
 
 **Tier 2-4 tools** require cluster configuration (see below).
+
+> The CD tool ships a bundled `Znf706` example spectrum, so the demo above needs no input data. To analyze your own data, pass `wavelength_data` + `cd_signal_data` (and optionally `temperature_data` + `thermal_cd_data`).
 
 ## Configuration
 
